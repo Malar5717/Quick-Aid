@@ -117,8 +117,15 @@ const hospitalSchema = new mongoose.Schema({
 
     staff: [
       {
-        staff_code: String,
-        access_code_hash: String,
+        staff_code: {
+          type: String,
+          required: true,
+        },
+        access_code_hash: {
+          type: String,
+          required: true,
+          select: false,
+        },
         role: {
           type: String,
           enum: ["admin", "staff"],
